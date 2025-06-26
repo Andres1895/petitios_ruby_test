@@ -1,0 +1,20 @@
+<div class="flex flex-row p-3 rounded-2xl">
+    <div class="flex flex-col bg-[#ae8e8e] max-h-11/12 overflow-y-auto">
+        <% @petitions.each do |petition| %>
+        <div class="flex mb-1 p-3 flex-col">
+            <h1> <%= petition.name %> </h1>
+            <p class="font-poppins"> <%= petition.description %> </p>
+            <p class="font-poppins"> <%= petition.user.name %> </p>
+        </div>
+        <% end %>
+    </div>
+    <div class="flex flex-col font-poppins m-3.5 text-2xl max-h-fit">
+        <%= form_with(url: new_petition_path, method: :post, class: "flex flex-col" ) do |form| %>
+        <%= form.label :name, "Nombre de tu peticion" %>
+        <%= form.text_field :name %>
+        <%= form.label :description, "Describe tu peticion" %>
+        <%= form.text_field :description %>
+        <%= form.submit "Crear peticion"%>
+        <% end %>
+    </div>
+</div>
